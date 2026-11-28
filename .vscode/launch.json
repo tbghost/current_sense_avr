@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "ATmega48: debugWIRE (Atmel-ICE)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/output/atmega48/spiuart.elf",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "${env:HOME}/.local/avr/usr/bin/avr-gdb",
+            "miDebuggerServerAddress": "localhost:1234",
+            "stopAtEntry": true,
+            "preLaunchTask": "AVR: Prepare debugWIRE"
+        }
+    ]
+}

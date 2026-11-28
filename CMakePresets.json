@@ -1,0 +1,41 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "atmega48",
+            "displayName": "ATmega48 firmware (avr-gcc)",
+            "binaryDir": "${sourceDir}/output/atmega48",
+            "toolchainFile": "${sourceDir}/cmake/avr-gcc.cmake",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "tests",
+            "displayName": "Host unit tests",
+            "binaryDir": "${sourceDir}/output/tests",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "atmega48",
+            "configurePreset": "atmega48"
+        },
+        {
+            "name": "tests",
+            "configurePreset": "tests"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "tests",
+            "configurePreset": "tests",
+            "output": {
+                "outputOnFailure": true
+            }
+        }
+    ]
+}

@@ -1,0 +1,52 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "AVR: Build ATmega48",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/build-atmega.sh",
+            "group": "build",
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "AVR: Build and run unit tests",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/build-tests.sh",
+            "group": "test",
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "AVR: Flash with USBasp",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/flash.sh",
+            "problemMatcher": []
+        },
+        {
+            "label": "AVR: Start debugWIRE server",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/debugwire-server.sh",
+            "isBackground": true,
+            "problemMatcher": {
+                "pattern": [{"regexp": ".*"}],
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": ".*",
+                    "endsPattern": "Waiting for connection on port 1234"
+                }
+            }
+        },
+        {
+            "label": "AVR: Prepare debugWIRE",
+            "dependsOrder": "sequence",
+            "dependsOn": ["AVR: Build ATmega48", "AVR: Start debugWIRE server"],
+            "problemMatcher": []
+        },
+        {
+            "label": "AVR: Build documentation",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/build-docs.sh",
+            "group": "build",
+            "problemMatcher": []
+        }
+    ]
+}
