@@ -1,40 +1,14 @@
-/*********************************************************************************************
-*     Project :      SPI-UART MDB-Slave                                                      *
-*     Hardware:      Mega48                                                                  *
-*     Target:        ATmega48, 7.37 MHz                                                      *
-*     Compiler:      AVR-GCC / GNU C                                                       * 
-*     File:          main.cpp              	 	 	 	 	     *
-*     Last update:                                                                           *
-*--------------------------------------------------------------------------------------------* 
-*     04.06.04/TB/   Create                        			                     *                   
-*--------------------------------------------------------------------------------------------*
-*     06.07.04/TB/   version spu10 = $6B70                        			     *
-*--------------------------------------------------------------------------------------------*
-*     14.09.04/TB/   create spu12                                 			     *
-*                    udr-Pin wird nicht mehr als indikator fuer angeschlossenes GSG benutzt  *                    
-*                    $9493                                                                   *   
-*--------------------------------------------------------------------------------------------*
-*     13.03.07/TB/   uebernahme fuer spimdb10                         			     *
-*                                                                                            *                    
-*                    spimdb10.hex                                                            *   
-*--------------------------------------------------------------------------------------------*
-*     10.04.07/TB/   spi-int Uro nach ro++ Uri nach ri++, sizeof mit SIZOF_ ersetzt 	     *
-*                    dadurch word - char problem beseitigt                                   *                    
-*                    spimdb11.hex                                                            *   
-*--------------------------------------------------------------------------------------------*
-*     12.04.07/TB/   Uart_ini in normal mode ucsr0 = 0x06, 8bit                 	     *
-*                                                                                            *                    
-*                    spimdb12.hex  $32AF                                                     *   
-*--------------------------------------------------------------------------------------------*
-*     29.10.07/TB/   bei uart ini laden defaults aus eep                         	     *
-*                    schnellstart                                                            *                    
-*                    spimdb13.hex  $                                                         *   
-*--------------------------------------------------------------------------------------------*
-*     14.01.13/TB/   use as spi to usart-converter for trace jackpot - AVR-usart    	     *
-*                    CLK 7.372MHz, usart 8,n,1 115200    
-*                    spi-slave -> DIR = 0V, LED an                                           *                    
-*                    m48_spiusart10.hex  $B83E                                               *   
-*********************************************************************************************/
+/**
+ * @file        main.cpp
+ * 
+ * @namespace   current_sense_avr
+ * 
+ * @brief       main loop
+ * 
+ * @author      toberg
+ * 
+ * @date        2026/11/28
+ */
                                                                               
       
 #ifndef ENABLE_BIT_DEFINITIONS 
@@ -144,19 +118,6 @@ static _DBG _dbg;
 
 
 
-//***************************** ReadChar **************************************************//
-//*      Anmelden EEPROM-Zugriff aus main-Program, warten bis EEPROM frei                 *//
-//*      lies 1 Byte von EEPROM                                                           *//  
-//*      Ruecksetzen EEPROM-Zugriff aus main Program                                      *// 
-//*                                                                                       *//
-//*      Input:    adr           EEPROM-Adresse 16Bit                                     *//
-//*                                                                                       *//  
-//*      Register: e_flag, EEM   1 = EEPROM Zugriff aus Main-Program anmelden             *// 	
-//*                e_flag, EEI   1 = EEPROM Zugriff im Interrupt aktiv                    *// 
-//*                EECR, EEWE    1 = EEPROM wird beschrieben                              *//
-//*                                                                                       *//
-//*      Output:   1 Byte aus EEPROM                                                      *//   
-//*****************************************************************************************//
 /**
  * @brief Read one byte from EEPROM.
  * @param adr EEPROM byte address.
@@ -174,20 +135,6 @@ BYTE ReadChar(WORD adr)
 
 
 
-
-//***************************** WriteChar *************************************************//
-//*      Anmelden EEPROM-Zugriff aus main-Program, warten bis EEPROM frei                 *//
-//*      schreib 1 Byte in EEPROM                                                         *//  
-//*      Ruecksetzen EEPROM-Zugriff aus main Program                                      *// 
-//*                                                                                       *//
-//*      Input:    adr           EEPROM-Adresse 16Bit                                     *//
-//*                dat           DatenByte 8 Bit                                          *// 
-//*                                                                                       *//  
-//*      Register: e_flag, EEM   1 = EEPROM Zugriff aus Main-Program anmelden             *// 	
-//*                EECR, EEWE    1 = EEPROM wird beschrieben                              *//
-//*                                                                                       *//
-//*      Output:   1 Byte aus EEPROM                                                      *//   
-//*****************************************************************************************//
 /**
  * @brief Write one byte to EEPROM.
  * @param adr EEPROM byte address.
